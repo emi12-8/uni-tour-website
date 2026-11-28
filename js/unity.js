@@ -7,24 +7,24 @@
     var canvas = document.getElementById("unity-canvas");
     var laden = document.getElementById("unity-laden");
     var balken = document.getElementById("unity-balken");
-    var instanz = null; // wird gesetzt, sobald Unity fertig geladen ist
+    var instanz = null; 
   
     function meldung(text) {
-      // Ladebildschirm bleibt im Design, nur Text tauschen und Balken ausblenden
+      
       laden.hidden = false;
       document.getElementById("unity-laden-titel").textContent = text;
       document.getElementById("unity-laden-unter").hidden = true;
       document.getElementById("unity-ladebalken").hidden = true;
     }
   
-    // 1. Kann der Browser überhaupt 3D (WebGL)?
+    // Kann der Browser überhaupt 3D (WebGL)?
     var test = document.createElement("canvas");
     if (!(test.getContext("webgl2") || test.getContext("webgl"))) {
       meldung("Dein Browser kann keine 3D-Ansicht anzeigen. Der Chat funktioniert trotzdem.");
       return;
     }
   // Tastatur für Chat-Felder freigeben.
-// Unity schnappt sich sonst alle Tasten auf der ganzen Seite.
+
 // Muss VOR createUnityInstance stehen, damit es vor Unity drankommt.
 function tippenErlauben(event) {
     var ziel = event.target;
@@ -70,8 +70,8 @@ function tippenErlauben(event) {
     // 3. SCHRITT 4: Unity ruft diese Funktion auf, wenn sich der Avatar bewegt
     //    (über Position.jslib im Unity-Projekt).
     //    n8n braucht auch das Haus (jedes Haus hat eigene Koordinaten).
-    //    Solange Unity das Haus nicht mitschickt, nehmen wir Haus 3,
-    //    weil das 3D-Modell bisher nur Haus 3 enthält.
+    
+    
     var STANDARD_HAUS = "03";
     window.empfangePosition = function (x, y, etage, haus) {
       window.CampusTour.setzeAvatarPosition({ x: x, y: y, etage: etage, haus: haus || STANDARD_HAUS });
