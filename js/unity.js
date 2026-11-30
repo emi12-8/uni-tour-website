@@ -63,6 +63,7 @@ function tippenErlauben(event) {
       instanz = fertig;
       laden.hidden = true;
       steuerungStarten();
+      touchMelden();
     }).catch(function () {
       meldung("Die 3D-Ansicht konnte nicht geladen werden. Der Chat funktioniert trotzdem.");
     });
@@ -90,6 +91,22 @@ function tippenErlauben(event) {
       instanz.SendMessage("Navigation", "LoescheRoute");
     }
   
+    // Touch-Steuerung: Unity zeigt die Joysticks nur auf Touch-Geräten.
+    // Gleiche Regel wie in style.css (hover: none und pointer: coarse),
+    // damit Website und Unity immer dasselbe Gerät erkennen.
+    // 1 = Touch (Handy, Tablet), 0 = Maus und Tastatur (Desktop).
+    var touchAbfrage = window.matchMedia("(hover: none) and (pointer: coarse)");
+    function touchMelden() {
+      if (!instanz) return;
+      try {
+        instanz.SendMessage("Navigation", "SetzeTouch", touchAbfrage.matches ? 1 : 0);
+      } catch (e) {
+        console.warn("SetzeTouch nicht verfügbar (älterer Unity-Build?):", e);
+      }
+    }
+    // Falls sich das Gerät ändert (z. B. Tablet mit angesteckter Maus)
+    if (touchAbfrage.addEventListener) touchAbfrage.addEventListener("change", touchMelden);
+
     // 5. Steuerungs-Hinweis: erscheint beim ersten Besuch, danach über den ?-Knopf.
     //    Ob er schon gesehen wurde, merkt sich nur dieser Browser (localStorage).
     function steuerungStarten() {
