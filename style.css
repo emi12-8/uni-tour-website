@@ -844,6 +844,9 @@ button.chip { font-family: inherit; }
   width: 100%;
   height: 100%;
   display: block;
+  /* Wischen im 3D-Bild gehört Unity (laufen, umschauen),
+     der Browser soll dabei nicht scrollen oder zoomen. */
+  touch-action: none;
 }
 
 .unity-laden {
