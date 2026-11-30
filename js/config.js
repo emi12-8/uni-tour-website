@@ -5,5 +5,5 @@
 window.CAMPUS_CONFIG = {
   graphUrl: "data/raeume.json",
   synonymUrl: "data/raumnamen.json",
-  webhookUrl: "https://twpeah2026.app.n8n.cloud/webhook/campus-navigation"
+  webhookUrl: "https://eahtwp2026.app.n8n.cloud/webhook/campus-navigation"
 };
